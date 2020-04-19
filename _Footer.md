@@ -1,4 +1,4 @@
-# 탐색 (Navigation)
+## # 탐색 (Navigation)
 
 action : 시작지(fragment)에서 목적지(fragment)로 이동이 가능하다.
        - directions 형태로 인자값으로 이동이 가능하며, nav_graph에 있는 action의 정의된 아이디 값으로 이동도 가능하다.
@@ -37,7 +37,7 @@ deeplink : 중간 단계의 프래그먼트를 거치지 않고 목적지로 이
 
  
 
-# @Volatile
+## # @Volatile
 - 각각의 cpu가 task를 실행하는 동안 위의 어노테이션을 사용하지 않는 변수를 읽을 경우 각각의 cpu cache에 저장하게됨
 - 위의 상황으로 각각의 캐쉬에 저장된 값이 서로다른 값을 가지고 있을 수 있음.
 ![](https://nesoy.github.io/assets/posts/20180609/2.png)
