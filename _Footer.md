@@ -1,4 +1,43 @@
-## # 탐색 (Navigation)
+# 제네릭
+### 불변성 (invariance)
+- Double 은 Number를 상속하여 Double의 수퍼 클래스는 Number입니다.
+- 하지만 some<Double>의 수퍼 클래스는 some<Number>가 아닙니다.
+- 두개의 타입은 상속 관계이지만 , 제네릭 클래스는 상속관계가 아닌것을 불변성이라고 하고
+- 코틀린의 제네릭의 모든 타입은 불변성 입니다.
+### 공변성 (Convariance)
+- 불변성의 반대는 공변성입니다.
+- Number가 Double의 수퍼클래스 이면서, some<Number>가 some<Double> 수퍼클래스이면 이것을 공변성 이라고 합니다.
+#### out 키워드
+- out 키워드는 두개의 타입이 불변성일 경우 공변성으로 만들어 줍니다.
+- some<Number>가 some<Double>의 수퍼 클래스가 되도록 합니다.
+
+`class some<out T: Number>(val width: T, val height: T) {}`
+`fun main(args: Array<String>) {`
+ `val derivedClass = some<Double>(10.5, 20.5)`
+ `val baseClass : some<Number> = derivedClass`
+`}`
+
+### 반공변성 (Contravaiance)
+-공변성의 반대방향으로 만들어주는 키워드
+-Number가 Double의 수퍼클래스일 때 some<Double>가 some<Number>의 수퍼클래스 라면 반공변성 이라고합니다.
+
+### in 키워드
+-in 키워드는 out 키워드는 반대
+-in은 타입의 상위/하위 클래스 구조가 제네릭에서는 반대 방향의 상위/하위 클래스 구조를 갖는 것을 의마힙니다.
+
+
+`class some<in T: Number>(val width: T, val height: T) {`
+`}`
+
+`fun main(args: Array<String>) {`
+    `val baseClass = some<Number>(10.5, 20.5)`
+    `val derivedClass : some<Double> = baseClass`
+`}`
+
+![](https://codechacha.com/static/5449be8233edc0148e7eb7567ae01e35/0cbdd/association.png)
+
+
+# 탐색 (Navigation)
 
 action 
 - 시작지(fragment)에서 목적지(fragment)로 이동이 가능하다.
@@ -40,7 +79,7 @@ deeplink :
 
  
 
-## # @Volatile
+# @Volatile
 - 각각의 cpu가 task를 실행하는 동안 위의 어노테이션을 사용하지 않는 변수를 읽을 경우 각각의 cpu cache에 저장하게됨
 - 위의 상황으로 각각의 캐쉬에 저장된 값이 서로다른 값을 가지고 있을 수 있음.
 ![](https://nesoy.github.io/assets/posts/20180609/2.png)
